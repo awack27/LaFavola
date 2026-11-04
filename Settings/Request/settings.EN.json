@@ -1,0 +1,6 @@
+{
+  "title": "Your event. Our pizza.",
+  "companyEmail": "info@lafavolajs.de",
+  "confirmationSubject": "Your request at La Favola",
+  "eventOptions": ["Wedding", "Birthday", "Corporate event", "Do-it-yourself workshop", "Other"]
+}

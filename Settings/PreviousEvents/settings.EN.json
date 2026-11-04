@@ -1,0 +1,12 @@
+{
+  "title": "Previous Events",
+  "description": "A look back at the gatherings, tastings, and celebrations we shared together.",
+  "imageFolder": "/Settings/PreviousEvents/images",
+  "galleryFolder": "/Settings/PreviousEvents/images",
+  "items": [
+    { "id": "pizza-night", "title": "Pizza Making Workshop", "date": "March 15, 2026", "galleryFolder": "/Settings/PreviousEvents/images/pizza-night", "description": "Learn the art of Neapolitan dough in our hands-on workshop with a tasting menu and wine pairing.", "image": "https://images.pexels.com/photos/5056624/pexels-photo-5056624.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" },
+    { "id": "wine-pairing", "title": "Campania Wine Evening", "date": "April 2, 2026", "galleryFolder": "/Settings/PreviousEvents/images/wine-pairing", "description": "A culinary journey through the wines of Campania, paired with exclusive pizzas.", "image": "https://images.pexels.com/photos/313715/pexels-photo-313715.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" },
+    { "id": "harvest-festival", "title": "Tomato Harvest Festival", "date": "August 20, 2026", "galleryFolder": "/Settings/PreviousEvents/images/harvest-festival", "description": "Celebrate the San Marzano harvest with live music and the first tomatoes of the season.", "image": "https://images.pexels.com/photos/8856555/pexels-photo-8856555.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" },
+    { "id": "anniversary", "title": "La Favola Anniversary Gala", "date": "October 12, 2026", "galleryFolder": "/Settings/PreviousEvents/images/anniversary", "description": "An elegant evening with a reception, live music, and a special eight-course menu.", "image": "https://images.pexels.com/photos/17001772/pexels-photo-17001772.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" }
+  ]
+}

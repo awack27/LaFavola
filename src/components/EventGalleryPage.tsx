@@ -1,13 +1,14 @@
 import { ArrowLeft, Image as ImageIcon } from 'lucide-react';
 import { useLang } from '@/LanguageContext';
-import { settings } from '@/settings';
+import { getSettings } from '@/settings';
 
 const eventGalleryModules = import.meta.glob('/Settings/PreviousEvents/images/**/*.{jpg,jpeg,png,webp}', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
 
 export default function EventGalleryPage({ eventId }: { eventId: string }) {
-  const { t } = useLang();
+  const { lang, t } = useLang();
+  const settings = getSettings(lang);
   const event = settings.previousEvents.items.find((item) => item.id === eventId);
-  const images = Object.entries(eventGalleryModules).filter(([path]) => path.toLowerCase().includes(eventId.toLowerCase())).sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }));
+  const images = event ? Object.entries(eventGalleryModules).filter(([path]) => path.startsWith(event.galleryFolder)).sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' })) : [];
   const displayImages = images.length > 0 ? images.map(([, src]) => src) : event ? [event.image] : [];
 
   if (!event) return <main className="min-h-screen px-6 pt-40 text-center text-bronze-100">Event nicht gefunden.</main>;

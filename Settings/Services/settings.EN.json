@@ -1,0 +1,10 @@
+{
+  "title": "Our Services",
+  "imageFolder": "/Settings/Services/images",
+  "items": [
+    { "id": "wedding", "title": "Weddings", "requestEvent": "Wedding", "description": "Neapolitan pizza, elegant catering, and an unforgettable food experience for your special day.", "image": "https://images.pexels.com/photos/8856555/pexels-photo-8856555.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" },
+    { "id": "birthday", "title": "Birthdays", "requestEvent": "Birthday", "description": "From an intimate celebration to a big party, we bring hot pizza and Italian joy to you.", "image": "https://images.pexels.com/photos/32502363/pexels-photo-32502363.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" },
+    { "id": "corporate", "title": "Corporate Events", "requestEvent": "Corporate event", "description": "Memorable team moments, business catering, and a relaxed atmosphere for your company.", "image": "https://images.pexels.com/photos/17001772/pexels-photo-17001772.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" },
+    { "id": "workshop", "title": "Do-it-yourself Workshop", "requestEvent": "Do-it-yourself workshop", "description": "Shape, top, and bake dough together in our interactive pizza workshop for groups and teams.", "image": "https://images.pexels.com/photos/5056624/pexels-photo-5056624.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" }
+  ]
+}

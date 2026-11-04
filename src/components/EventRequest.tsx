@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { CalendarDays, Mail, Send, Users } from 'lucide-react';
-import { settings } from '@/settings';
+import { getSettings } from '@/settings';
 import { useLang } from '@/LanguageContext';
 import CaptchaModal from '@/components/CaptchaModal';
 
@@ -16,7 +16,8 @@ type RequestForm = {
 };
 
 export default function EventRequest() {
-  const { t } = useLang();
+  const { lang, t } = useLang();
+  const settings = getSettings(lang);
   const [form, setForm] = useState<RequestForm>({ firstName: '', lastName: '', email: '', people: '', event: '', customEvent: '', message: '', website: '' });
   const [error, setError] = useState('');
   const [captchaOpen, setCaptchaOpen] = useState(false);

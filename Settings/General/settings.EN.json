@@ -1,0 +1,14 @@
+{
+  "name": "La Favola",
+  "email": "info@lafavolajs.de",
+  "phone": "+49 000 000000",
+  "website": "www.lafavolajs.de",
+  "address": "Germany",
+  "instagram": "@lafavola.js",
+  "openingHours": [
+    { "day": "Monday", "time": "Closed" },
+    { "day": "Tuesday – Thursday", "time": "12:00 – 22:30" },
+    { "day": "Friday – Saturday", "time": "12:00 – 23:30" },
+    { "day": "Sunday", "time": "12:00 – 22:00" }
+  ]
+}

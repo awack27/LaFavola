@@ -1,8 +1,9 @@
-import { settings } from '@/settings';
+import { getSettings } from '@/settings';
 import { useLang } from '@/LanguageContext';
 
 export default function Ingredients() {
-  const { t } = useLang();
+  const { lang, t } = useLang();
+  const settings = getSettings(lang);
   return (
     <section id="ingredients" className="relative py-24 md:py-32 overflow-hidden">
       <div className="relative max-w-7xl mx-auto px-6">

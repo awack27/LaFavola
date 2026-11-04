@@ -1,9 +1,10 @@
-import { settings } from '@/settings';
+import { getSettings } from '@/settings';
 import { MapPin, Phone, Mail, Clock } from 'lucide-react';
 import { useLang } from '@/LanguageContext';
 
 export default function Impressum() {
-  const { t } = useLang();
+  const { lang, t } = useLang();
+  const settings = getSettings(lang);
 
   return (
     <section id="impressum" className="relative py-24 md:py-32 overflow-hidden">

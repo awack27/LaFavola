@@ -2,7 +2,7 @@ export type Language = 'de' | 'en';
 
 export const translations = {
   de: {
-    nav: { home: 'Startseite', story: 'Unsere Geschichte', gallery: 'Galerie', events: 'Vergangene Events', impressum: 'Impressum', request: 'Event anfragen' },
+    nav: { home: 'Startseite', story: 'Unsere Geschichte', services: 'Unsere Leistungen', ingredients: 'Unsere Zutaten', gallery: 'Galerie', events: 'Vergangene Events', impressum: 'Impressum', request: 'Event anfragen' },
     hero: { since: 'Seit 2026', title: 'La Favola', subtitle: 'Pizza Napoletana & Catering', description: 'Handgemacht, traditionsbewusst und mit viel Liebe im Feuer gebacken.', request: 'Event anfragen', story: 'Unsere Geschichte', scroll: 'Nach unten scrollen' },
     story: { eyebrow: 'Unsere Geschichte', title: 'Eine Leidenschaft,<br />die man schmeckt', paragraphs: ['La Favola steht für echte neapolitanische Pizza und die besonderen Geschichten, die an einem Tisch entstehen.', 'Unser Teig ruht mindestens 24 Stunden. Beste Zutaten, viel Zeit und ein heißer Ofen sorgen für den charakteristischen Rand und den unverwechselbaren Geschmack.', 'Ob Hochzeit, Geburtstag, Firmenevent oder Workshop: Wir bringen ein Stück Neapel direkt zu Ihnen.'], oven: 'Im Ofen', rest: 'Teigruhe', heat: 'Ofenhitze' },
     services: { eyebrow: 'Unsere Leistungen', title: 'Pizza für besondere Momente', description: 'Wir machen Ihr Event zu einem Fest: persönlich, frisch und mit echter neapolitanischer Handwerkskunst.', request: 'Jetzt anfragen' },
@@ -15,7 +15,7 @@ export const translations = {
     footer: { story: 'Geschichte', gallery: 'Galerie', events: 'Events', crafted: 'Mit Leidenschaft in Deutschland gebacken.', rights: 'Alle Rechte vorbehalten.', social: 'Social Media' },
   },
   en: {
-    nav: { home: 'Home', story: 'Our Story', gallery: 'Gallery', events: 'Previous Events', impressum: 'Impressum', request: 'Request an event' },
+    nav: { home: 'Home', story: 'Our Story', services: 'Our Services', ingredients: 'Our Ingredients', gallery: 'Gallery', events: 'Previous Events', impressum: 'Impressum', request: 'Request an event' },
     hero: { since: 'Since 2026', title: 'La Favola', subtitle: 'Pizza Napoletana & Catering', description: 'Handmade, rooted in tradition, and baked with care in a blazing oven.', request: 'Request an event', story: 'Our Story', scroll: 'Scroll down' },
     story: { eyebrow: 'Our Story', title: 'A passion<br />you can taste', paragraphs: ['La Favola is about authentic Neapolitan pizza and the special stories that happen around a table.', 'Our dough rests for at least 24 hours. The finest ingredients, time, and a blazing oven create its signature crust and unmistakable flavor.', 'Whether it is a wedding, birthday, corporate event, or workshop, we bring a little piece of Naples to you.'], oven: 'In the oven', rest: 'Dough rest', heat: 'Oven heat' },
     services: { eyebrow: 'Our Services', title: 'Pizza for special moments', description: 'We turn your event into a celebration: personal, fresh, and made with true Neapolitan craft.', request: 'Request now' },

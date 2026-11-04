@@ -1,5 +1,3 @@
-import gallerySettings from '../Settings/Gallery/settings.json';
-
 const galleryModules = import.meta.glob('/Settings/Gallery/images/**/*.{jpg,jpeg,png,webp}', {
   eager: true,
   query: '?url',
@@ -12,5 +10,3 @@ export const galleryImages = Object.entries(galleryModules)
     src,
     name: path.split('/').pop()?.replace(/\.[^.]+$/, '').replace(/[-_]/g, ' ') ?? 'La Favola',
   }));
-
-export const galleryFolder = gallerySettings.imageFolder;

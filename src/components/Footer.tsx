@@ -1,9 +1,10 @@
 import { Flame, Instagram, Facebook, Twitter, Globe } from 'lucide-react';
-import { settings } from '@/settings';
+import { getSettings } from '@/settings';
 import { useLang } from '@/LanguageContext';
 
 export default function Footer() {
-  const { t } = useLang();
+  const { lang, t } = useLang();
+  const settings = getSettings(lang);
   const homePrefix = window.location.pathname === '/' ? '' : '/';
   return (
     <footer className="relative border-t border-bronze-400/15 bg-charcoal-950/80 backdrop-blur-sm">

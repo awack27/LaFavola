@@ -1,0 +1,11 @@
+{
+  "title": "Our Ingredients",
+  "description": "Honest ingredients, carefully selected and handled with respect for the craft.",
+  "imageFolder": "/Settings/Ingredients/images",
+  "items": [
+    { "id": "flour", "title": "Flour", "description": "Fine Tipo 00 flour for an elastic, aromatic dough.", "image": "https://images.pexels.com/photos/5903541/pexels-photo-5903541.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" },
+    { "id": "tomatoes", "title": "Tomatoes", "description": "Sun-ripened San Marzano tomatoes with natural sweetness.", "image": "https://images.pexels.com/photos/29609013/pexels-photo-29609013.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" },
+    { "id": "mozzarella", "title": "Mozzarella", "description": "Creamy fior di latte that melts golden in the oven.", "image": "https://images.pexels.com/photos/35760006/pexels-photo-35760006.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" },
+    { "id": "olive-oil", "title": "Olive Oil", "description": "Extra virgin olive oil as the fragrant finishing touch.", "image": "https://images.pexels.com/photos/313715/pexels-photo-313715.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" }
+  ]
+}

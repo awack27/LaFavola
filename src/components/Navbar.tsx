@@ -11,6 +11,8 @@ export default function Navbar() {
   const navLinks = [
     { label: t.nav.home, href: `${homePrefix}#home` },
     { label: t.nav.story, href: `${homePrefix}#story` },
+    { label: t.nav.services, href: `${homePrefix}#services` },
+    { label: t.nav.ingredients, href: `${homePrefix}#ingredients` },
     { label: t.nav.gallery, href: `${homePrefix}#gallery` },
     { label: t.nav.events, href: `${homePrefix}#events` },
   ];
