@@ -46,12 +46,20 @@ Deno.serve(async (request: Request) => {
 
     const supabaseUrl = Deno.env.get("SUPABASE_URL");
     const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-    const resendApiKey = Deno.env.get("RESEND_API_KEY");
     const companyEmail = Deno.env.get("COMPANY_EMAIL") ?? "info@lafavolajs.de";
     const fromEmail = Deno.env.get("RESEND_FROM_EMAIL") ?? companyEmail;
-    if (!supabaseUrl || !serviceRoleKey || !resendApiKey) return jsonResponse({ error: "Mail service unavailable" }, 503);
+    if (!supabaseUrl || !serviceRoleKey) return jsonResponse({ error: "Mail service unavailable" }, 503);
 
     const admin = createClient(supabaseUrl, serviceRoleKey);
+
+    let resendApiKey = Deno.env.get("RESEND_API_KEY");
+    if (!resendApiKey) {
+      const { data: secretRows, error: secretError } = await admin.schema("vault").from("decrypted_secrets").select("decrypted_secret").eq("name", "resend_api_key").maybeSingle();
+      if (secretError) return jsonResponse({ error: "Mail service unavailable" }, 503);
+      resendApiKey = secretRows?.decrypted_secret ?? null;
+    }
+    if (!resendApiKey) return jsonResponse({ error: "Mail service unavailable" }, 503);
+
     const source = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
     const ipHash = await hashValue(source);
     const windowStart = new Date(Date.now() - 60 * 60 * 1000).toISOString();
@@ -71,7 +79,7 @@ Deno.serve(async (request: Request) => {
     if (!requestMail.ok) return jsonResponse({ error: "Mail service unavailable" }, 503);
 
     const confirmationMail = await fetch("https://api.resend.com/emails", { method: "POST", headers, body: JSON.stringify({ from: fromEmail, to: [email], subject: "Ihre Anfrage bei La Favola", html: `<p>Hallo ${safeFirstName},</p><p>vielen Dank für Ihre Anfrage zum Event <strong>${safeEvent}</strong>.</p><p>Wir haben Ihre Nachricht erhalten und melden uns persönlich bei Ihnen.</p><p>Herzliche Grüße<br />La Favola</p>` }) });
-    if (!confirmationMail.ok) return jsonResponse({ error: "Confirmation unavailable" }, 503);
+    if (!confirmationMail.ok) console.error("Confirmation mail failed", confirmationMail.status);
     return jsonResponse({ ok: true });
   } catch {
     return jsonResponse({ error: "Request unavailable" }, 500);
