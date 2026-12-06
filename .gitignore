@@ -23,3 +23,8 @@ dist-ssr
 *.sln
 *.sw?
 secrets.txt
+# Supabase secrets
+supabase/functions/keys.env
+supabase/.env
+.env
+.env.local
