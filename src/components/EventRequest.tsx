@@ -4,7 +4,7 @@ import { getSettings } from '@/settings';
 import { useLang } from '@/LanguageContext';
 import CaptchaModal from '@/components/CaptchaModal';
 
-export const COMPANY_EMAIL = 'info@lafavolajs.de';
+export const COMPANY_EMAIL = 'a.wack@gmx.de';
 
 type RequestForm = {
   firstName: string;
