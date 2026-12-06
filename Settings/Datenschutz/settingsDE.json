@@ -1,0 +1,48 @@
+{
+  "title": "Datenschutzerklärung",
+  "intro": "Der Schutz Ihrer persönlichen Daten ist uns wichtig. Nachfolgend informieren wir Sie über die Verarbeitung Ihrer Daten. Bitte ersetzen Sie diese Platzhalter durch Ihre endgültigen Angaben.",
+  "sections": [
+    {
+      "heading": "1. Verantwortliche Stelle",
+      "paragraphs": [
+        "Verantwortlich für die Datenverarbeitung auf dieser Website ist:\n\nLa Favola GmbH\n[Adresse einfügen]\nE-Mail: info@lafavolajs.de\nTelefon: [Telefonnummer einfügen]"
+      ]
+    },
+    {
+      "heading": "2. Erhebung und Verarbeitung personenbezogener Daten",
+      "paragraphs": [
+        "Wir verarbeiten personenbezogene Daten ausschließlich, soweit dies zur Bereitstellung dieser Website und zur Bearbeitung Ihrer Event-Anfragen erforderlich ist.",
+        "Wenn Sie uns über das Anfrage-Formular kontaktieren, speichern wir Ihre Angaben (Name, E-Mail-Adresse, Personenanzahl, Event und Nachricht) zur Bearbeitung Ihrer Anfrage und zur Erbringung eines Angebots. Diese Daten geben wir an unseren E-Mail-Versanddienst (Resend) weiter. Die Datenverarbeitung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Maßnahmen).",
+        "Wir speichern Ihre Anfragedaten, bis die Anfrage bearbeitet ist und keine gesetzlichen Aufbewahrungspflichten entgegenstehen. Anschließend werden die Daten gelöscht."
+      ]
+    },
+    {
+      "heading": "3. Hosting und Server-Logfiles",
+      "paragraphs": [
+        "Diese Website wird bei einem externen Dienstleister gehostet. Beim Aufruf der Seite werden technisch notwendige Daten (IP-Adresse, Datum und Uhrzeit, Browsertyp) in Server-Logfiles erhoben. Diese Daten sind technisch erforderlich, um die Website auszuliefern und die Sicherheit zu gewährleisten (Art. 6 Abs. 1 lit. f DSGVO)."
+      ]
+    },
+    {
+      "heading": "4. Cookies",
+      "paragraphs": [
+        "Diese Website verwendet ausschließlich technisch notwendige Cookies. Diese sind für den Betrieb der Seite erforderlich und erfordern keine Einwilligung:",
+        "• Sicherheitsprüfung (Captcha): speichert temporär, dass Sie die Sicherheitsprüfung bestanden haben.\n• Cookie-Hinweis: speichert Ihre Entscheidung zum Cookie-Hinweis.",
+        "Es werden keine Tracking- oder Marketing-Cookies eingesetzt."
+      ]
+    },
+    {
+      "heading": "5. Ihre Rechte",
+      "paragraphs": [
+        "Sie haben jederzeit das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16 DSGVO), Löschung (Art. 17 DSGVO), Einschränkung der Verarbeitung (Art. 18 DSGVO), Datenübertragbarkeit (Art. 20 DSGVO) sowie Widerspruch gegen die Verarbeitung (Art. 21 DSGVO).",
+        "Außerdem besteht ein Beschwerderecht bei einer Datenschutz-Aufsichtsbehörde. Wenden Sie sich hierfür an die für Ihren Wohnsitz zuständige Behörde.",
+        "Für Fragen zur Datenverarbeitung erreichen Sie uns jederzeit unter info@lafavolajs.de."
+      ]
+    },
+    {
+      "heading": "6. SSL-/TLS-Verschlüsselung",
+      "paragraphs": [
+        "Diese Seite nutzt aus Sicherheitsgründen eine SSL-/TLS-Verschlüsselung für die Übertragung vertraulicher Inhalte, wie zum Beispiel Ihrer Anfragen."
+      ]
+    }
+  ]
+}

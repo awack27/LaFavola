@@ -1,0 +1,48 @@
+{
+  "title": "Privacy Policy",
+  "intro": "The protection of your personal data is important to us. Below we inform you about the processing of your data. Please replace these placeholders with your final information.",
+  "sections": [
+    {
+      "heading": "1. Controller",
+      "paragraphs": [
+        "Responsible for data processing on this website:\n\nLa Favola GmbH\n[insert address]\nEmail: info@lafavolajs.de\nPhone: [insert phone number]"
+      ]
+    },
+    {
+      "heading": "2. Collection and processing of personal data",
+      "paragraphs": [
+        "We process personal data only to the extent necessary to provide this website and to handle your event inquiries.",
+        "When you contact us via the request form, we store your details (name, email address, number of guests, event, and message) to process your inquiry and prepare an offer. This data is passed on to our email delivery service (Resend). Processing is based on Art. 6 (1) (b) GDPR (pre-contractual measures).",
+        "We store your inquiry data until the request has been handled and no statutory retention obligations apply. Afterwards, the data is deleted."
+      ]
+    },
+    {
+      "heading": "3. Hosting and server log files",
+      "paragraphs": [
+        "This website is hosted by an external service provider. When you visit the site, technically necessary data (IP address, date and time, browser type) is collected in server log files. This data is technically required to deliver the website and ensure its security (Art. 6 (1) (f) GDPR)."
+      ]
+    },
+    {
+      "heading": "4. Cookies",
+      "paragraphs": [
+        "This website only uses technically necessary cookies. These are required for the operation of the site and do not require consent:",
+        "• Security check (captcha): temporarily stores that you have passed the security check.\n• Cookie notice: stores your decision on the cookie notice.",
+        "No tracking or marketing cookies are used."
+      ]
+    },
+    {
+      "heading": "5. Your rights",
+      "paragraphs": [
+        "You have the right to access (Art. 15 GDPR), rectification (Art. 16 GDPR), erasure (Art. 17 GDPR), restriction of processing (Art. 18 GDPR), data portability (Art. 20 GDPR), and the right to object to processing (Art. 21 GDPR) at any time.",
+        "You also have the right to lodge a complaint with a data protection supervisory authority. Please contact the authority responsible for your place of residence.",
+        "For questions about data processing, reach us at any time at info@lafavolajs.de."
+      ]
+    },
+    {
+      "heading": "6. SSL/TLS encryption",
+      "paragraphs": [
+        "For security reasons, this site uses SSL/TLS encryption for the transmission of confidential content, such as your inquiries."
+      ]
+    }
+  ]
+}

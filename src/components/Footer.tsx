@@ -17,6 +17,7 @@ export default function Footer() {
             <a href={`${homePrefix}#gallery`} className="footer-link">{t.footer.gallery}</a>
             <a href={`${homePrefix}#events`} className="footer-link">{t.footer.events}</a>
             <a href="/impressum" className="footer-link">{t.nav.impressum}</a>
+            <a href="/datenschutz" className="footer-link">{t.nav.privacy}</a>
           </nav>
           <div className="flex items-center gap-4">
             {settings.restaurant.website && <a href={`https://${settings.restaurant.website}`} className="social-link" aria-label={settings.restaurant.website}><Globe className="w-4 h-4" /></a>}

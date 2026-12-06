@@ -4,6 +4,8 @@ import { getSettings } from '@/settings';
 import { useLang } from '@/LanguageContext';
 import CaptchaModal from '@/components/CaptchaModal';
 
+export const COMPANY_EMAIL = 'info@lafavolajs.de';
+
 type RequestForm = {
   firstName: string;
   lastName: string;
@@ -67,7 +69,10 @@ export default function EventRequest() {
       setSent(true);
       setForm({ firstName: '', lastName: '', email: '', people: '', event: '', customEvent: '', message: '', website: '' });
     } catch {
-      setError(t.request.error);
+      const subject = encodeURIComponent(`Anfrage: ${selectedEvent}`);
+      const body = encodeURIComponent(`Name: ${form.firstName} ${form.lastName}\nE-Mail: ${form.email}\nPersonen: ${form.people}\nEvent: ${selectedEvent}\n\n${form.message}`);
+      window.location.href = `mailto:${COMPANY_EMAIL}?subject=${subject}&body=${body}`;
+      setError(t.request.mailFallback);
     } finally {
       setSending(false);
     }
