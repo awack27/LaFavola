@@ -52,7 +52,11 @@ export default function EventRequest() {
     const selectedEvent = form.event === t.request.customEvent ? form.customEvent : form.event;
 
     try {
-      const response = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/submit-event-request`, {
+      const requestUrl = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/submit-event-request`;
+
+      console.log("SUPABASE PROJECT URL:", import.meta.env.VITE_SUPABASE_URL);
+      console.log("TATSÄCHLICHE REQUEST URL:", requestUrl);
+      const response = await fetch(requestUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', apikey: import.meta.env.VITE_SUPABASE_ANON_KEY },
         body: JSON.stringify({
