@@ -75,13 +75,20 @@ export default function EventRequest() {
       }
       setSent(true);
       setForm({ firstName: '', lastName: '', email: '', people: '', event: '', customEvent: '', message: '', website: '' });
-    } catch(err) {
+    } catch (err) {
       console.error("EVENT REQUEST FEHLER:", err);
-      const subject = encodeURIComponent(`Anfrage: ${selectedEvent}`);
-      const body = encodeURIComponent(`Name: ${form.firstName} ${form.lastName}\nE-Mail: ${form.email}\nPersonen: ${form.people}\nEvent: ${selectedEvent}\n\n${form.message}`);
+
+      if (err instanceof Error) {
+        console.error("Fehlermeldung:", err.message);
+      }
+
+      const subject = encodeURIComponent("Eventanfrage");
+      const body = encodeURIComponent("Meine Eventanfrage");
+
       window.location.href = `mailto:${COMPANY_EMAIL}?subject=${subject}&body=${body}`;
+
       setError(t.request.mailFallback);
-    } finally {
+    }finally {
       setSending(false);
     }
   };
