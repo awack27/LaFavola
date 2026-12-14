@@ -75,8 +75,35 @@ Deno.serve(async (request: Request) => {
     const safeEvent = escapeHtml(event);
     const safeMessage = escapeHtml(message).replace(/\n/g, "<br />");
     const headers = { Authorization: `Bearer ${resendApiKey}`, "Content-Type": "application/json" };
-    const requestMail = await fetch("https://api.resend.com/emails", { method: "POST", headers, body: JSON.stringify({ from: fromEmail, to: [companyEmail], reply_to: email, subject: `Anfrage: ${event}`, html: `<h2>Neue Event-Anfrage</h2><p><strong>Event:</strong> ${safeEvent}</p><p><strong>Name:</strong> ${safeFirstName} ${safeLastName}</p><p><strong>E-Mail:</strong> ${safeEmail}</p><p><strong>Personen:</strong> ${people}</p><p><strong>Anfrage:</strong><br />${safeMessage}</p>` }) });
-    if (!requestMail.ok) return jsonResponse({ error: "Mail service unavailable" }, 503);
+
+    const requestMail = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers,
+      body: JSON.stringify({
+        from: fromEmail,
+        to: [companyEmail],
+        reply_to: email,
+        subject: `Anfrage: ${event}`,
+        html: `<h2>Neue Event-Anfrage</h2>
+          <p><strong>Event:</strong> ${safeEvent}</p>
+          <p><strong>Name:</strong> ${safeFirstName} ${safeLastName}</p>
+          <p><strong>E-Mail:</strong> ${safeEmail}</p>
+          <p><strong>Personen:</strong> ${people}</p>
+          <p><strong>Anfrage:</strong><br />${safeMessage}</p>`
+      })
+    });
+
+    const requestMailResult = await requestMail.json();
+
+    console.log("Resend Anfrage Status:", requestMail.status);
+    console.log("Resend Anfrage Antwort:", JSON.stringify(requestMailResult));
+
+    if (!requestMail.ok) {
+      return jsonResponse({
+        error: "Request email failed",
+        details: requestMailResult
+      }, 503);
+    }
 
     const confirmationMail = await fetch("https://api.resend.com/emails", { method: "POST", headers, body: JSON.stringify({ from: fromEmail, to: [email], subject: "Ihre Anfrage bei La Favola", html: `<p>Hallo ${safeFirstName},</p><p>vielen Dank für Ihre Anfrage zum Event <strong>${safeEvent}</strong>.</p><p>Wir haben Ihre Nachricht erhalten und melden uns persönlich bei Ihnen.</p><p>Herzliche Grüße<br />La Favola</p>` }) });
     if (!confirmationMail.ok) console.error("Confirmation mail failed", confirmationMail.status);

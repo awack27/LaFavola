@@ -65,7 +65,14 @@ export default function EventRequest() {
           website: form.website,
         }),
       });
-      if (!response.ok) throw new Error('request_failed');
+      const responseText = await response.text();
+
+      console.log('Supabase Status:', response.status);
+      console.log('Supabase Response:', responseText);
+
+      if (!response.ok) {
+        throw new Error(`Supabase Error ${response.status}: ${responseText}`);
+      }
       setSent(true);
       setForm({ firstName: '', lastName: '', email: '', people: '', event: '', customEvent: '', message: '', website: '' });
     } catch {
