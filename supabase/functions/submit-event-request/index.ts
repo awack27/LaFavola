@@ -46,7 +46,7 @@ Deno.serve(async (request: Request) => {
 
     const supabaseUrl = Deno.env.get("SUPABASE_URL");
     const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-    const companyEmail = Deno.env.get("COMPANY_EMAIL") ?? "a.wack@gmx.de";
+    const companyEmail = Deno.env.get("COMPANY_EMAIL") ?? "info@lafavolajs.de";
     const fromEmail = Deno.env.get("RESEND_FROM_EMAIL") ?? companyEmail;
     if (!supabaseUrl || !serviceRoleKey) return jsonResponse({ error: "Mail service unavailable" }, 503);
 
