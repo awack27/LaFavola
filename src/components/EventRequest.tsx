@@ -4,8 +4,6 @@ import { getSettings } from '@/settings';
 import { useLang } from '@/LanguageContext';
 import CaptchaModal from '@/components/CaptchaModal';
 
-export const COMPANY_EMAIL = 'info@lafavolajs.de';
-
 type RequestForm = {
   firstName: string;
   lastName: string;
@@ -75,23 +73,29 @@ export default function EventRequest() {
       console.log('Supabase Response:', responseText);
 
       if (!response.ok) {
+        console.error('Event request endpoint returned an error response:', {
+          status: response.status,
+          statusText: response.statusText,
+          body: responseText,
+        });
         throw new Error(`Supabase Error ${response.status}: ${responseText}`);
       }
       setSent(true);
       setForm({ firstName: '', lastName: '', email: '', people: '', event: '', customEvent: '', message: '', website: '' });
     } catch (err) {
-      console.error("EVENT REQUEST FEHLER:", err);
+      console.error('[event-request] Submission failed:', {
+        error: err,
+        name: err instanceof Error ? err.name : 'Unknown error',
+        message: err instanceof Error ? err.message : String(err),
+        stack: err instanceof Error ? err.stack : undefined,
+      });
 
-      if (err instanceof Error) {
-        console.error("Fehlermeldung:", err.message);
-      }
+      // Temporarily disabled while diagnosing the failed server request:
+      // const subject = encodeURIComponent("Eventanfrage");
+      // const body = encodeURIComponent("Meine Eventanfrage");
+      // window.location.href = `mailto:info@lafavolajs.de?subject=${subject}&body=${body}`;
 
-      const subject = encodeURIComponent("Eventanfrage");
-      const body = encodeURIComponent("Meine Eventanfrage");
-
-      window.location.href = `mailto:${COMPANY_EMAIL}?subject=${subject}&body=${body}`;
-
-      setError(t.request.mailFallback);
+      setError(t.request.error);
     }finally {
       setSending(false);
     }
