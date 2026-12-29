@@ -64,26 +64,10 @@ Deno.serve(async (request: Request) => {
     const ipHash = await hashValue(source);
     const windowStart = new Date(Date.now() - 60 * 60 * 1000).toISOString();
     const { count, error: countError } = await admin.from("event_request_rate_limits").select("id", { count: "exact", head: true }).eq("ip_hash", ipHash).gte("created_at", windowStart);
-    if (countError) {
-      console.error("[event-request] Rate-limit lookup failed:", {
-        code: countError.code,
-        message: countError.message,
-        details: countError.details,
-        hint: countError.hint,
-      });
-      return jsonResponse({ error: "Request unavailable" }, 503);
-    }
+    if (countError) return jsonResponse({ error: "Request unavailable" }, 503);
     if ((count ?? 0) >= 5) return jsonResponse({ error: "Too many requests" }, 429);
     const { error: insertError } = await admin.from("event_request_rate_limits").insert({ ip_hash: ipHash });
-    if (insertError) {
-      console.error("[event-request] Rate-limit insert failed:", {
-        code: insertError.code,
-        message: insertError.message,
-        details: insertError.details,
-        hint: insertError.hint,
-      });
-      return jsonResponse({ error: "Request unavailable" }, 503);
-    }
+    if (insertError) return jsonResponse({ error: "Request unavailable" }, 503);
 
     const safeFirstName = escapeHtml(firstName);
     const safeLastName = escapeHtml(lastName);
@@ -111,9 +95,6 @@ Deno.serve(async (request: Request) => {
 
     const requestMailResult = await requestMail.json();
 
-    console.log("Resend Anfrage Status:", requestMail.status);
-    console.log("Resend Anfrage Antwort:", JSON.stringify(requestMailResult));
-
     if (!requestMail.ok) {
       return jsonResponse({
         error: "Request email failed",
@@ -122,7 +103,13 @@ Deno.serve(async (request: Request) => {
     }
 
     const confirmationMail = await fetch("https://api.resend.com/emails", { method: "POST", headers, body: JSON.stringify({ from: fromEmail, to: [email], subject: "Ihre Anfrage bei La Favola", html: `<p>Hallo ${safeFirstName},</p><p>vielen Dank für Ihre Anfrage zum Event <strong>${safeEvent}</strong>.</p><p>Wir haben Ihre Nachricht erhalten und melden uns persönlich bei Ihnen.</p><p>Herzliche Grüße<br />La Favola</p>` }) });
-    if (!confirmationMail.ok) console.error("Confirmation mail failed", confirmationMail.status);
+    const confirmationMailResult = await confirmationMail.json();
+    if (!confirmationMail.ok) {
+      return jsonResponse({
+        error: "Confirmation email failed",
+        details: confirmationMailResult
+      }, 503);
+    }
     return jsonResponse({ ok: true });
   } catch {
     return jsonResponse({ error: "Request unavailable" }, 500);
