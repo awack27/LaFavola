@@ -28,3 +28,5 @@ supabase/functions/keys.env
 supabase/.env
 .env
 .env.local
+.vercel
+.env*
