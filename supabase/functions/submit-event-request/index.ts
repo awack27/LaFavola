@@ -64,10 +64,26 @@ Deno.serve(async (request: Request) => {
     const ipHash = await hashValue(source);
     const windowStart = new Date(Date.now() - 60 * 60 * 1000).toISOString();
     const { count, error: countError } = await admin.from("event_request_rate_limits").select("id", { count: "exact", head: true }).eq("ip_hash", ipHash).gte("created_at", windowStart);
-    if (countError) return jsonResponse({ error: "Request unavailable" }, 503);
+    if (countError) {
+      console.error("[event-request] Rate-limit lookup failed:", {
+        code: countError.code,
+        message: countError.message,
+        details: countError.details,
+        hint: countError.hint,
+      });
+      return jsonResponse({ error: "Request unavailable" }, 503);
+    }
     if ((count ?? 0) >= 5) return jsonResponse({ error: "Too many requests" }, 429);
     const { error: insertError } = await admin.from("event_request_rate_limits").insert({ ip_hash: ipHash });
-    if (insertError) return jsonResponse({ error: "Request unavailable" }, 503);
+    if (insertError) {
+      console.error("[event-request] Rate-limit insert failed:", {
+        code: insertError.code,
+        message: insertError.message,
+        details: insertError.details,
+        hint: insertError.hint,
+      });
+      return jsonResponse({ error: "Request unavailable" }, 503);
+    }
 
     const safeFirstName = escapeHtml(firstName);
     const safeLastName = escapeHtml(lastName);
